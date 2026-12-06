@@ -1,0 +1,18 @@
+---
+interface Props {
+  outcome: 'success' | 'failure';
+  title: string;
+  mode: string;
+  steps: number;
+  distance: string;
+  spl: string;
+}
+const { outcome, title, mode, steps, distance, spl } = Astro.props;
+---
+<article class:list={['episode', outcome]}>
+  <p class="eyebrow">Benchmark {outcome}</p>
+  <h3>{title}</h3>
+  <p class="meta">{mode}</p>
+  <p><slot /></p>
+  <dl><dt>Logged steps</dt><dd>{steps}</dd><dt>Terminal distance</dt><dd>{distance} m</dd><dt>SPL</dt><dd>{spl}</dd></dl>
+</article>

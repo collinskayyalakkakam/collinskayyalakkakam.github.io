@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Action from '../components/Action.astro';
+import FeaturedThesis from '../components/FeaturedThesis.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Portrait from '../components/Portrait.astro';
+import Education from '../components/Education.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { expertise, identity } from '../data/site';
+import { listProjects } from '../utils/projects';
+import { projectPath, sitePath } from '../utils/paths';
+
+const projects = await listProjects();
+const flagship = projects.find(({ data }) => data.featured);
+const development = projects.filter(({ data }) => data.category === 'development');
+---
+<SiteLayout title="Robotics Engineer" description="Vienna-based robotics engineer working across autonomous systems, software development, computer vision and applied AI. Explore the engineering portfolio of Collins Kayyalakkakam." figures={Boolean(flagship?.data.preview)}>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow location">{identity.location}</p>
+        <h1><span>Collins</span><span>Kayyalakkakam</span></h1>
+        <p class="headline">{identity.headline}</p>
+        <p class="intro">{identity.introduction}</p>
+        <div class="actions">
+          <Action primary href={sitePath('/projects/')}>Explore projects</Action>
+          <Action href={sitePath('/cv/')}>View CV</Action>
+        </div>
+      </div>
+      <Portrait />
+    </div>
+  </section>
+  {flagship && <div class="wrap feature-wrap"><FeaturedThesis project={flagship} /></div>}
+  <section class="wrap portfolio-section selected">
+    <h2>Selected engineering projects</h2>
+    <div class="project-list">
+      {projects.filter(({ data }) => data.selected).map((project) => <ProjectCard project={project} />)}
+    </div>
+    <div class="actions"><Action href={sitePath('/projects/')}>View all projects</Action></div>
+  </section>
+  <div class="wrap portfolio-section lower">
+    <section class="expertise">
+      <h2>Technical expertise</h2>
+      <dl>
+        {expertise.map(({ name, detail }) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    </section>
+    {development.length > 0 && <section class="development">
+      <h2>Current development</h2>
+      {development.map((project) => <article>
+        <h3>{project.data.title}</h3>
+        <p>{project.data.summary}</p>
+        <Action href={projectPath(project.id)}>Explore the project</Action>
+      </article>)}
+    </section>}
+  </div>
+  <div class="about-band">
+    <section class="wrap portfolio-section about">
+      <h2>A little about me</h2>
+      <div><p>{identity.personal}</p><Action href={sitePath('/about/')}>More about me</Action></div>
+    </section>
+  </div>
+  <div class="wrap portfolio-section connect">
+    <section>
+      <h2>Education</h2>
+      <Education />
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>{identity.contact}</p>
+      <p>{identity.location}</p>
+      <div class="contact-links"><ContactLinks /></div>
+    </section>
+  </div>
+</SiteLayout>

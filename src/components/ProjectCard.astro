@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getFigure } from '../data/figures';
+import { projectPath, sitePath } from '../utils/paths';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { data } = project;
+const figure = data.preview ? getFigure(data.preview) : undefined;
+const href = projectPath(project.id);
+---
+<article class="project">
+  {figure && <div class="proj-image">
+    <img src={sitePath(`/projects/${figure.file}`)} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+  </div>}
+  <div class="project-copy">
+    <p class="tag">{data.maturity} · {data.domains.slice(0, 2).join(' · ')}</p>
+    <h3><a class="project-title" href={href}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <a class="project-link" href={href} aria-label={`Read case study: ${data.title}`}>Read case study <span aria-hidden="true">→</span></a>
+  </div>
+</article>

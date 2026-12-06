@@ -1,0 +1,34 @@
+---
+import { getFigure } from '../data/figures';
+import { sitePath } from '../utils/paths';
+
+interface Props {
+  id: string;
+  number?: number;
+  eager?: boolean;
+}
+const { id, number, eager = false } = Astro.props;
+const figure = getFigure(id);
+const full = sitePath(`/projects/${figure.file}`);
+const raster = figure.file.endsWith('.png');
+const derivative = (width: number) => full.replace(/\.png$/, `-${width}.webp`);
+---
+<figure id={number ? `figure-${number}` : undefined}>
+  <a class="figure-link" data-figure href={full} aria-label={`Expand figure. ${figure.alt}`}>
+    <img
+      src={raster ? derivative(720) : full}
+      srcset={raster ? `${derivative(720)} 720w, ${derivative(1200)} 1200w` : undefined}
+      sizes={raster ? '(max-width: 680px) 90vw, (max-width: 1200px) 46vw, 520px' : undefined}
+      width={figure.width}
+      height={figure.height}
+      alt={figure.alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="figure-label" aria-hidden="true">Expand figure ↗</span>
+  </a>
+  <figcaption>
+    {number && `Figure ${number}. `}{figure.caption}
+    <span class="figure-credit">{figure.source ? <a href={figure.source}>{figure.credit}</a> : figure.credit}</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,11 @@
+---
+import { identity } from '../data/site';
+---
+<dl class="education">
+  {identity.degrees.map(({ title, distinction }) => (
+    <div>
+      <dt>{title}</dt>
+      <dd>{identity.institution}{distinction && ` · ${distinction}`}</dd>
+    </div>
+  ))}
+</dl>

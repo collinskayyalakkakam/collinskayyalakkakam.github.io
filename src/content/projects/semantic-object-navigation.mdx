@@ -1,0 +1,93 @@
+---
+visibility: "listed"
+title: "Structured Semantic Reasoning for Object-Goal Vision-and-Language Navigation"
+summary: "How can a robot find an object described in words? This thesis combines a spatial memory of objects with live RGB-D perception and vision-language reasoning in Habitat. Across three navigation configurations, the hybrid approach achieved the highest success rate in the evaluated simulation."
+category: "research"
+context: "Master’s thesis · MSc Robotics Engineering · UAS Technikum Wien"
+maturity: "Completed"
+featured: true
+order: 1
+preview: "architecture"
+domains: ["Embodied AI", "Semantic navigation", "Vision-language models"]
+technologies: ["Python", "Habitat-Lab", "Habitat-Sim", "DualMap", "Qwen3-VL", "PyTorch", "Transformers", "Docker"]
+repository: "https://github.com/collinskayyalakkakam/Structured-Semantic-Reasoning-ObjectNav"
+references: [{"title": "Yokoyama et al. · HM3D-OVON benchmark", "url": "https://doi.org/10.1109/IROS58592.2024.10802709"}, {"title": "Habitat-Lab · Simulation framework", "url": "https://github.com/facebookresearch/habitat-lab"}]
+---
+
+import Episode from '../../components/Episode.astro';
+import Figure from '../../components/Figure.astro';
+import Formula from '../../components/Formula.astro';
+import FigureGrid from '../../components/FigureGrid.astro';
+import ResultTable from '../../components/ResultTable.astro';
+import { thesisResults } from '../../data/thesis';
+
+In an unfamiliar indoor scene, an object name gives a robot a search objective without giving it a location. This thesis asks whether persistent spatial memory can make that search more effective when paired with live vision-language perception. A Python agent in Habitat uses both sources to choose a destination, reconsider uncertain targets and decide when to stop. In the archived HM3D-OVON evaluation, the hybrid configuration completed 548 out of 3,000 episodes, compared with 420 for map-guided and 381 for vision-guided target selection.
+
+## System architecture and contribution
+
+Collins built the integration between Habitat and DualMap, including RGB-D capture and coordinate conversion, the compact object inventory, candidate ranking and visual grounding, and the navigation controller and analysis workflow. DualMap, the pretrained models and Habitat’s geometric execution are upstream components.
+
+<Figure id="architecture" number={1} eager />
+
+### Offline spatial memory
+
+A separate coverage pass captures posed RGB-D observations and camera intrinsics. After frame conversion, DualMap reconstructs object instances using open-vocabulary detections from YOLO-World, SAM-L masks and CLIP embeddings. The export condenses instances into searchable semantic records with world-frame locations. At runtime, map guidance can query those records without rerunning reconstruction.
+
+### Online target grounding
+
+Map candidates are ranked from the spatial inventory. Qwen3-VL reads current RGB frames and produces semantic observations and target bounding boxes. Depth, camera intrinsics and simulator pose project tracked detections into the world frame. This gives both cue sources a common representation for proposing a destination.
+
+### Reasoning and execution
+
+The controller uses candidate evidence, recent observations and navigation history. It can track a map candidate, follow a vision-grounded target, explore, recover from loss or blockage, and confirm a target from multiple views before stopping. Habitat’s navigation mesh and shortest-path follower turn the selected destination into discrete actions. The system’s focus is semantic selection and stopping under shared simulator-provided geometry and pose.
+
+<FigureGrid>
+  <Figure id="mapping" number={2} />
+  <Figure id="reasoning" number={3} />
+</FigureGrid>
+
+## Experimental evaluation
+
+The simulation study used 36 static indoor scenes from the HM3D-OVON validation subset and 9,000 records across three configurations. The records share 3,000 scene, episode and category keys per configuration. Map-guided target selection could still use visual confirmation. Offline map construction used access to the evaluation scenes. The agent used pretrained models without task-specific navigation policy training.
+
+<ResultTable
+  caption="Navigation results by configuration"
+  columns={['Target selection', 'Successful records', 'Success rate', 'SPL', 'Soft-SPL']}
+  rows={Object.entries({ 'Hybrid': thesisResults.hybrid, 'Map-guided': thesisResults.map, 'Vision-guided': thesisResults.vision }).map(
+    ([mode, result]) => [mode, `${result.successful} / ${thesisResults.recordsPerMode.toLocaleString('en-US')}`, result.successRate, result.spl, result.softSpl]
+  )}
+/>
+
+### Success weighted by path length
+
+<Formula latex={String.raw`\mathrm{SPL} = \frac{1}{N} \sum_{i=1}^{N} S_i \frac{\ell_i}{\max(\ell_i, p_i)}`} />
+
+Here <var>S<sub>i</sub></var> is the success indicator, <var>ℓ<sub>i</sub></var> is the shortest path length, <var>p<sub>i</sub></var> is the traveled path length and <var>N</var> is the number of records included in the mean.
+
+SPL weights successful episodes by path efficiency. Soft-SPL incorporates partial progress. Each of those columns uses 2,856 numeric records per configuration, with 144 missing excluded. The differences are descriptive. Hybrid produced 167 more successes than vision-guided and 128 more than map-guided under this setup. Published benchmark values provide context. Hybrid’s 14.3% SPL was above the cited RL and DAgRL values and below VLFM and DAgRL+OD. Evaluation subsets, available prior maps and geometry support can differ across methods. [HM3D-OVON benchmark](https://doi.org/10.1109/IROS58592.2024.10802709)
+
+<FigureGrid>
+  <Figure id="success" number={4} />
+  <Figure id="proximity" number={5} />
+</FigureGrid>
+
+## Recorded navigation episodes
+
+Both episodes ended with the controller’s internal “Goal Confirmed” state. The benchmark judged the two stops differently.
+
+<div class="episode-grid">
+  <Episode outcome="success" title="Refrigerator" mode="Hybrid · Scene 00876 · Episode 33" steps={108} distance="0.98" spl="0.980">
+    The controller switched between cues from the semantic map and the live camera.
+  </Episode>
+  <Episode outcome="failure" title="Decorative plant" mode="Vision-guided · Scene 00894 · Episode 16" steps={143} distance="28.81" spl="0.000">
+    The agent confirmed a candidate and stopped far from the benchmark goal.
+  </Episode>
+</div>
+
+<p class="placeholder media-note">Trajectory images pending scene-media clearance.</p>
+
+These episodes show why the benchmark independently judges successful stopping. The failure analysis also classified 2,006 of 2,580 map-guided failures as missing usable map targets. That count comes from the log-derived taxonomy. It illustrates the system’s dependence on the coverage of the spatial inventory.
+
+## Engineering limitations
+
+The evaluation assumes privileged offline mapping, simulator pose and simulator-provided traversability. It describes behavior in the evaluated static scenes. Physical transfer, independent localization and the archived room-ranking branch remain unevaluated. A next experiment could remove privileged inputs one at a time and evaluate confirmation against independently labeled observations. Exact replay requires the matching scene and model versions and the resolved experiment configuration.

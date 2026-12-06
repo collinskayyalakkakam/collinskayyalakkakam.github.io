@@ -1,0 +1,33 @@
+---
+visibility: "listed"
+title: "Monocular Visual Pose Estimation with SIFT and PnP"
+summary: "A C++ and OpenCV prototype that uses matched image features and known planar geometry to estimate the pose of a calibrated camera."
+category: "vision"
+context: "Academic computer vision project · UAS Technikum Wien"
+maturity: "Prototype"
+selected: true
+order: 4
+preview: "pnp"
+domains: ["Geometric vision", "Camera pose estimation"]
+technologies: ["C++", "OpenCV", "Make", "SIFT", "PnP"]
+repository: "https://github.com/collinskayyalakkakam/monocular-visual-pose-estimation"
+references: [{"title": "Lowe · Distinctive Image Features from Scale-Invariant Keypoints", "url": "https://doi.org/10.1023/B:VISI.0000029664.99615.94"}, {"title": "OpenCV · Perspective-n-Point", "url": "https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html"}]
+---
+
+import Figure from '../../components/Figure.astro';
+
+A calibrated camera can estimate its pose relative to a planar target when observed pixels are paired with the right physical points. This prototype builds that pipeline in C++, from camera calibration and local feature matching to a geometric pose estimate.
+
+<Figure id="pnp" eager />
+
+## From descriptors to camera pose
+
+The reference preparation stage extracts Scale-Invariant Feature Transform (SIFT) keypoints and descriptors. The matching stage compares descriptors with observations in recorded video and examines where selected features appear across views. Pixel-coordinate variance is a diagnostic that also responds to changes in camera viewpoint. Each accepted match must link a frame pixel to the correct known point on the planar target, with the target plane serving as the object coordinate system.
+
+OpenCV’s Perspective-n-Point solver uses those 2D–3D correspondences and camera calibration to estimate a rotation and translation mapping object coordinates into the camera frame. Inverting that rigid transformation expresses the camera pose in object coordinates. Calibration, reference feature preparation, video matching and pose estimation form distinct modules in the academic implementation.
+
+## What the prototype established
+
+The archive contains recorded monocular video, calibration parameters, reference keypoints, feature selection overlays and pose output. Evaluation was qualitative. The archived prototype has an indexing mismatch between matched features and their intended physical points, and distortion handling is inconsistent at the pose estimation stage. These issues limit the reliability of the pose output. No independent camera ground-truth trajectory or systematic reprojection-error measurement is available.
+
+A follow-up could retain stable feature IDs through all stages, keep coordinate and distortion conventions consistent, reject outliers with RANSAC and report reprojection error alongside results on a cleared target and known poses.

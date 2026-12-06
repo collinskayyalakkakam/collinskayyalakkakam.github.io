@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Action from '../components/Action.astro';
+import { sitePath } from '../utils/paths';
+---
+<SiteLayout title="Page not found" description="This portfolio page could not be found." noindex>
+  <PageIntro title="Page not found" description="The link may have changed." />
+  <div class="wrap portfolio-section">
+    <Action primary href={sitePath('/')}>Return home</Action>
+    <Action href={sitePath('/projects/')}>View projects</Action>
+  </div>
+</SiteLayout>

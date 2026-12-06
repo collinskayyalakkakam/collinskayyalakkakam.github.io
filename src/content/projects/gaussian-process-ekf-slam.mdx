@@ -1,0 +1,49 @@
+---
+visibility: "listed"
+title: "Gaussian Process Motion Prediction for Landmark EKF-SLAM"
+summary: "A sparse Gaussian Process predicts motion for an estimator that builds a landmark map while tracking a simulated robot. Repeated route trials show how position error and estimated uncertainty can vary even when individual motion predictions fit well."
+category: "robotics"
+context: "Academic specialization · UAS Technikum Wien"
+maturity: "Completed"
+selected: true
+order: 2
+preview: "gp"
+domains: ["Motion modeling", "SLAM", "Probabilistic estimation"]
+technologies: ["Python", "ROS 1", "TurtleBot3", "Gazebo", "GPy", "NumPy", "SciPy", "scikit-learn", "Matplotlib"]
+repository: "https://github.com/collinskayyalakkakam/Gaussian-Process-EKF-SLAM"
+references: [{"title": "Original trajectory, prediction and NEES figures", "url": "https://github.com/collinskayyalakkakam/Gaussian-Process-EKF-SLAM#3-experimental-evaluation"}]
+---
+
+import Figure from '../../components/Figure.astro';
+import ResultTable from '../../components/ResultTable.astro';
+
+A motion model that predicts short pose increments accurately can still produce a poor trajectory after repeated updates. This two-stage project explores that problem for a simulated differential-drive robot. It first studies Gaussian Process regression in different coordinate frames, then integrates a sparse GP with an Extended Kalman Filter that estimates robot pose and LiDAR landmarks together.
+
+<Figure id="gp" eager />
+
+## From motion increments to a joint estimate
+
+The first study examined straight, diagonal and turning motions. A forward robot-frame velocity can correspond to different world-frame displacement targets at different headings. Rotating velocity into world axes makes the relationship between input velocity and target displacement explicit. The integrated estimator uses standardized odometry inputs and a pretrained sparse GP. The predicted mean drives the pose update, with model and process uncertainty contributing to covariance propagation.
+
+Range scans are converted to points, clustered using DBSCAN and searched for corner-like geometry using neighboring points. Observations are expressed as range and bearing. Mahalanobis distance gates the association to existing landmarks. Matched observations correct the joint state, and unmatched observations can initialize new landmarks. The project includes diagnostics for estimated paths, residuals and covariance. Gmapping and move_base support navigation in the default simulation while the custom EKF-SLAM publishes its own estimates.
+
+Collins’s project scope covers the coordinate-frame investigation, sparse-GP inference integration, landmark extraction and joint correction, and estimation diagnostics. The original Stage 1 training scripts and data are outside the supplied checkout.
+
+## What the experiments showed
+
+The published motion-fit figures report translation R² of 0.9999 in both axes and yaw R² of 0.9976. The translational RMSE values round to 0.0000 m at the displayed precision. These describe increment fit. They are distinct from the repeated-route evaluation.
+
+<ResultTable
+  caption="Historical Gazebo trials"
+  columns={['Published route', 'Runs', 'Median ATE', 'ATE range', 'Range of per-run mean positional NEES']}
+  rows={[
+    ['Path 1 · turn-heavy', 15, '0.63 m', '0.37–2.28 m', '4.95–183.18'],
+    ['Path 2 · simpler', 15, '0.46 m', '0.17–1.23 m', '1.12–63.41'],
+  ]}
+/>
+
+ATE compares the estimate to Gazebo ground truth. Normalized estimation error squared (NEES) compares position error with estimated uncertainty. Some recorded trials showed trajectory deformation and high positional NEES. Together the results demonstrate variation in both path accuracy and covariance calibration. The archived evaluator uses XY errors and diagonal variances. The plots and historical reference bounds support a diagnostic discussion of positional uncertainty. A trial-level conclusion about full-state consistency would require a separately defined test.
+
+## Scope and next experiment
+
+The evaluation tests the integrated estimator in simulation. A matched conventional motion-model baseline would isolate the GP’s contribution. The source checkout contains separate diagnostic runs and differs from reported association and noise settings, so do not equate its Run 1 or Run 16 with the historical trials. Exact training and trial lineage needs confirmation.

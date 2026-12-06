@@ -1,0 +1,9 @@
+---
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+
+interface Props { latex: string }
+const { latex } = Astro.props;
+const math = katex.renderToString(latex, { displayMode: true, output: 'htmlAndMathml' });
+---
+<div class="math-box" tabindex="0" role="region" aria-label="Equation" set:html={math} />

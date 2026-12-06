@@ -1,0 +1,54 @@
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <form method="dialog">
+    <h2 class="viewer-title" id="viewer-title">Technical figure</h2>
+    <a class="viewer-original">Open original</a>
+    <button type="button" class="viewer-zoom" aria-pressed="false">Zoom in</button>
+    <button class="viewer-close" autofocus>Close</button>
+  </form>
+  <div class="viewer-scroll" role="region" aria-label="Figure image" tabindex="0">
+    <img alt="" hidden />
+  </div>
+  <p class="viewer-note"></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.viewer');
+  const fullImage = dialog?.querySelector('img');
+  const original = dialog?.querySelector<HTMLAnchorElement>('.viewer-original');
+  const caption = dialog?.querySelector<HTMLElement>('.viewer-note');
+  const scroller = dialog?.querySelector<HTMLElement>('.viewer-scroll');
+  const zoom = dialog?.querySelector<HTMLButtonElement>('.viewer-zoom');
+
+  if (dialog && fullImage && original && caption && scroller && zoom && typeof dialog.showModal === 'function') {
+    let opener: HTMLAnchorElement | undefined;
+
+    const setZoom = (isZoomed: boolean) => {
+      scroller.classList.toggle('zoom', isZoomed);
+      zoom.setAttribute('aria-pressed', String(isZoomed));
+      zoom.textContent = isZoomed ? 'Fit image' : 'Zoom in';
+      scroller.scrollTo(0, 0);
+    };
+
+    zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') === 'false'));
+    dialog.addEventListener('close', () => {
+      opener?.focus();
+      fullImage.hidden = true;
+      fullImage.removeAttribute('src');
+    });
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-figure]')) {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        opener = link;
+        fullImage.src = link.href;
+        fullImage.alt = link.querySelector('img')?.alt ?? '';
+        fullImage.hidden = false;
+        original.href = link.href;
+        caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ?? '';
+        dialog.showModal();
+        setZoom(false);
+      });
+    }
+  }
+</script>

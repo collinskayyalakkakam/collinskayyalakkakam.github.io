@@ -1,0 +1,20 @@
+---
+interface Props {
+  caption: string;
+  columns: string[];
+  rows: (string | number)[][];
+}
+const { caption, columns, rows } = Astro.props;
+---
+<p class="table-hint">Scroll the table to see all columns.</p>
+<div class="table-frame" tabindex="0" role="region" aria-label={caption}>
+  <table>
+    <caption>{caption}</caption>
+    <thead><tr>{columns.map((column, index) => <th scope="col" class:list={[index > 0 && 'number']}>{column}</th>)}</tr></thead>
+    <tbody>
+      {rows.map(([label, ...values]) => (
+        <tr><th scope="row">{label}</th>{values.map((value) => <td class="number">{value}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

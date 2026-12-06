@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="475" viewBox="0 0 1000 475" role="img" aria-labelledby="title description">
+<title id="title">From posed RGB-D to spatial object memory</title><desc id="description">Three schematic plates show sensor projection, aligned object geometry, and semantic graph records. Example objects are invented for explanation.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Inter,DejaVu Sans,sans-serif">
+<text x="32" y="54" font-size="30" font-weight="600" font-style="normal" fill="#14283C">From posed RGB-D to spatial object memory</text>
+<text x="32" y="82" font-size="16" font-weight="400" font-style="normal" fill="#46596C">Offline semantic mapping   /   Schematic geometry and example labels</text>
+<text x="32" y="128" font-size="15" font-weight="400" font-style="normal" fill="#46596C">01</text>
+<polyline points="64,109 302,109" fill="none" stroke="#086C68" stroke-width="3" stroke-linejoin="round"/>
+<text x="64" y="133" font-size="17" font-weight="600" font-style="normal" fill="#086C68">OBSERVATIONS</text>
+<text x="358" y="128" font-size="15" font-weight="400" font-style="normal" fill="#46596C">02</text>
+<polyline points="390,109 628,109" fill="none" stroke="#086C68" stroke-width="3" stroke-linejoin="round"/>
+<text x="390" y="133" font-size="17" font-weight="600" font-style="normal" fill="#086C68">WORLD GEOMETRY</text>
+<text x="692" y="128" font-size="15" font-weight="400" font-style="normal" fill="#46596C">03</text>
+<polyline points="724,109 962,109" fill="none" stroke="#634489" stroke-width="3" stroke-linejoin="round"/>
+<text x="724" y="133" font-size="17" font-weight="600" font-style="normal" fill="#634489">OBJECT INVENTORY</text>
+<polyline points="323,107 323,390" fill="none" stroke="#E2E8ED" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="661,107 661,390" fill="none" stroke="#E2E8ED" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="48" y="171" width="120" height="80" fill="none" stroke="#086C68" stroke-width="1.25"/>
+<rect x="177" y="171" width="120" height="80" fill="none" stroke="#086C68" stroke-width="1.25"/>
+<rect x="73" y="195" width="43" height="26" fill="none" stroke="#634489" stroke-width="2"/>
+<polyline points="193,184 217,184" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="217.0" cy="184.0" rx="3.0" ry="3.0" fill="#086C68" stroke="#086C68" stroke-width="2"/>
+<polyline points="193,197 235,197" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="235.0" cy="197.0" rx="3.0" ry="3.0" fill="#086C68" stroke="#086C68" stroke-width="2"/>
+<polyline points="193,210 256,210" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="256.0" cy="210.0" rx="3.0" ry="3.0" fill="#086C68" stroke="#086C68" stroke-width="2"/>
+<polyline points="193,223 235,223" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="235.0" cy="223.0" rx="3.0" ry="3.0" fill="#086C68" stroke="#086C68" stroke-width="2"/>
+<polyline points="193,236 217,236" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="217.0" cy="236.0" rx="3.0" ry="3.0" fill="#086C68" stroke="#086C68" stroke-width="2"/>
+<text x="48" y="275" font-size="16" font-weight="400" font-style="normal" fill="#086C68">RGB</text>
+<text x="177" y="275" font-size="16" font-weight="400" font-style="normal" fill="#086C68">Depth profile</text>
+<polyline points="67,357 67,309" fill="none" stroke="#566573" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="67,309 63.00,318.00 71.00,318.00" fill="#566573"/>
+<polyline points="67,357 121,357" fill="none" stroke="#566573" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="121,357 112.00,353.00 112.00,361.00" fill="#566573"/>
+<text x="132" y="340" font-size="16" font-weight="400" font-style="normal" fill="#14283C">Intrinsics K</text>
+<text x="132" y="365" font-size="15" font-weight="400" font-style="normal" fill="#46596C">Camera pose T world←cam</text>
+<polyline points="376,326 478,238 629,238 526,326 376,326" fill="none" stroke="#566573" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="376,326 376,251 478,163 629,163 629,238" fill="none" stroke="#E2E8ED" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="478,163 478,238" fill="none" stroke="#E2E8ED" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="419,287 449,261 501,261 471,287 419,287" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="419,287 419,247 449,221 501,221 501,261" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="419,247 471,247 501,221" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="471,247 471,287" fill="none" stroke="#086C68" stroke-width="2" stroke-linejoin="round"/>
+<rect x="535" y="191" width="55" height="60" fill="none" stroke="#634489" stroke-width="2"/>
+<polyline points="454,254 466,254" fill="none" stroke="#634489" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="460,248 460,260" fill="none" stroke="#634489" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="557,220 569,220" fill="none" stroke="#634489" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="563,214 563,226" fill="none" stroke="#634489" stroke-width="2" stroke-linejoin="round"/>
+<text x="378" y="358" font-size="16" font-weight="400" font-style="normal" fill="#634489">× Object centroid</text>
+<text x="378" y="383" font-size="15" font-weight="400" font-style="normal" fill="#46596C">Object geometry aligned to a floor</text>
+<text x="695" y="178" font-size="15" font-weight="600" font-style="normal" fill="#46596C">ID / category</text>
+<text x="831" y="178" font-size="15" font-weight="600" font-style="normal" fill="#46596C">Spatial fields</text>
+<polyline points="695,193 964,193" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="695" y="220" font-size="17" font-weight="600" font-style="normal" fill="#634489">01   table</text>
+<text x="831" y="219" font-size="16" font-weight="400" font-style="normal" fill="#14283C">c₁, floor 0</text>
+<polyline points="695,235 964,235" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="695" y="262" font-size="17" font-weight="600" font-style="normal" fill="#634489">02   cabinet</text>
+<text x="831" y="261" font-size="16" font-weight="400" font-style="normal" fill="#14283C">c₂, floor 0</text>
+<polyline points="695,278 964,278" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="695" y="315" font-size="16" font-weight="600" font-style="normal" fill="#2454A4">Runtime query</text>
+<text x="695" y="340" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Filter by category; rank candidates</text>
+<text x="695" y="363" font-size="15" font-weight="400" font-style="normal" fill="#14283C">using floor and position context.</text>
+<polyline points="32,406 965,406" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="32" y="442" font-size="16" font-weight="400" font-style="normal" fill="#46596C">DualMap provides detection, segmentation and fusion. The project exports labels and centroids</text>
+<text x="32" y="465" font-size="16" font-weight="400" font-style="normal" fill="#46596C">for runtime lookup. Illustration only; the geometry and records are examples.</text>
+</g></svg>

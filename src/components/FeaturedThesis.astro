@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { projectPath } from '../utils/paths';
+import Action from './Action.astro';
+import Figure from './Figure.astro';
+import ThesisMetrics from './ThesisMetrics.astro';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { data } = project;
+---
+<section class="feature" id="featured" aria-labelledby="thesis-preview-heading">
+  <div class="feature-inner">
+    <div class="feature-copy">
+      <p class="eyebrow">Featured master’s thesis</p>
+      <h2 id="thesis-preview-heading">{data.title}</h2>
+      <p class="feature-deck">{data.summary}</p>
+      <ThesisMetrics />
+      <div class="actions">
+        <Action primary href={projectPath(project.id)}>Read the thesis case study</Action>
+        {data.repository && <Action external href={data.repository}>GitHub</Action>}
+      </div>
+    </div>
+    {data.preview && <div class="feature-visual"><Figure id={data.preview} eager /></div>}
+  </div>
+</section>

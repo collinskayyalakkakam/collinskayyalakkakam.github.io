@@ -1,0 +1,23 @@
+---
+visibility: "listed"
+title: "Humanoid Locomotion Lab"
+summary: "An ongoing personal project on humanoid balance. The repository defines a development environment, with Unitree G1, MuJoCo and ROS 2 Jazzy as the intended platform."
+category: "development"
+context: "Personal engineering project · Environment setup"
+maturity: "Ongoing"
+order: 6
+domains: ["Humanoid robotics", "Simulation"]
+technologies: ["Docker Compose", "ROS 2 Jazzy development image", "C++ toolchain", "MuJoCo package configuration"]
+repository: "https://github.com/collinskayyalakkakam/humanoid_locomotion_lab"
+references: [{"title": "Development roadmap", "url": "https://github.com/collinskayyalakkakam/humanoid_locomotion_lab/blob/main/docs/ROADMAP.md"}]
+---
+
+The lab explores how to develop and evaluate humanoid balance controllers in simulation. The initial target is Unitree G1, with MuJoCo, ROS 2 Jazzy and C++ as the intended environment. The first planned milestone is measurable standing balance. Walking is a later goal.
+
+## Current repository progress
+
+The repository contains a Docker Compose development service, a Dockerfile and planning documentation. The Dockerfile starts from a ROS 2 Jazzy base image and declares the C++ build tools and MuJoCo Python packages. This configuration defines the intended development environment. The project is still at the setup and environment verification stage, with a successful build, simulator integration, ROS packages, a controller and performance results unconfirmed. [Dockerfile](https://github.com/collinskayyalakkakam/humanoid_locomotion_lab/blob/main/docker/Dockerfile)
+
+## Planned evaluation
+
+The planned first release calls for a reproducible single-humanoid simulation, an independent C++ balance-model library with tests, a standing baseline and a corrective controller. It proposes a tested ROS 2 interface and repeated disturbances with documented metrics. The next update can report the first verified setup milestone, link to reproducible evidence and date the tested toolchain.

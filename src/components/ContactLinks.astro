@@ -1,0 +1,6 @@
+---
+import { identity } from '../data/site';
+---
+{identity.email && <a href={`mailto:${identity.email}`}>{identity.email}</a>}
+<a href={identity.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+<a href={identity.github}>GitHub <span aria-hidden="true">↗</span></a>

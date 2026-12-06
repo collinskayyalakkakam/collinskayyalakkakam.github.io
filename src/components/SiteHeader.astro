@@ -1,0 +1,23 @@
+---
+import { identity } from '../data/site';
+import { sitePath } from '../utils/paths';
+
+const routes = [
+  ['/projects/', 'Projects'],
+  ['/about/', 'About'],
+  ['/cv/', 'CV'],
+  ['/contact/', 'Contact'],
+] as const;
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={sitePath('/')}>{identity.name}</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      {routes.map(([path, label]) => {
+        const href = sitePath(path);
+        const current = Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'location' : undefined;
+        return <a href={href} aria-current={current}>{label}</a>;
+      })}
+    </nav>
+  </div>
+</header>

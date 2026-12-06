@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Portrait from '../components/Portrait.astro';
+import Education from '../components/Education.astro';
+import Action from '../components/Action.astro';
+import { identity } from '../data/site';
+import { sitePath } from '../utils/paths';
+---
+<SiteLayout title="About" description="Collins Kayyalakkakam’s path from an Austrian Gymnasium to a master’s in Robotics Engineering with distinction, plus technical and personal interests.">
+  <PageIntro title="About me" description={identity.headline} />
+  <div class="wrap portfolio-section profile-layout">
+    <div class="prose">
+      <p>I’m Collins Kayyalakkakam, a robotics engineer based in Vienna, Austria. I completed a BSc in Mechatronics and Robotics and an MSc in Robotics Engineering at UAS Technikum Wien. I finished my master’s degree with distinction.</p>
+      <h2>My route into engineering</h2>
+      <p>I came to engineering from an Austrian Gymnasium, a general academic secondary school. Starting a degree in Mechatronics and Robotics meant learning new technical foundations and ways of working. That first transition took time. I learned to stay with unfamiliar problems, build up the skills I needed and keep trying when my first approach fell short. By the time I completed my master’s degree, taking on unfamiliar technical work had become something I enjoyed.</p>
+      <h2>What I’m interested in</h2>
+      <p>I’m particularly interested in how a robot figures out where it is, what it’s looking at and what to do next. My projects have taken me from estimating a mobile robot’s position with LiDAR to using vision-language models and semantic maps to look for objects in simulated indoor environments. I enjoy working across those problems in Python and C++, and I’m interested in bringing the same approach to software engineering and applied AI.</p>
+      <p>I like learning new things, keeping an open mind and finding some humor when things go sideways. Outside engineering, I enjoy playing video games, watching a good movie and taking part in sports.</p>
+      <h2>Education</h2>
+      <Education />
+      <div class="actions">
+        <Action primary href={sitePath('/projects/')}>Explore projects</Action>
+        <Action href={sitePath('/contact/')}>Get in touch</Action>
+      </div>
+    </div>
+    <Portrait />
+  </div>
+</SiteLayout>

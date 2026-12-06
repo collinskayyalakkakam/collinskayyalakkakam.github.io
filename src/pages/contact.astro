@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { identity } from '../data/site';
+---
+<SiteLayout title="Contact" description="Connect with Collins Kayyalakkakam in Vienna via LinkedIn or GitHub about roles or collaboration in robotics, software engineering and applied AI.">
+  <PageIntro title="Contact" description={identity.contact} />
+  <div class="wrap portfolio-section">
+    <section class="prose">
+      <h2>{identity.location}</h2>
+      <p>Get in touch about engineering roles, project questions or collaboration.</p>
+      <div class="contact-links"><ContactLinks /></div>
+    </section>
+  </div>
+</SiteLayout>

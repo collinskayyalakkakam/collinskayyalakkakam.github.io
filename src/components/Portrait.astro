@@ -1,0 +1,17 @@
+---
+import { identity } from '../data/site';
+import { sitePath } from '../utils/paths';
+const { portrait } = identity;
+---
+<figure class="portrait">
+  {portrait ? (
+    <div class="portrait-art">
+      <img src={sitePath(portrait.src)} width={portrait.width} height={portrait.height} alt={portrait.alt} decoding="async" />
+    </div>
+  ) : (
+    <>
+      <div class="portrait-art" aria-hidden="true"><span>{identity.initials}</span></div>
+      <figcaption>Professional portrait placeholder</figcaption>
+    </>
+  )}
+</figure>

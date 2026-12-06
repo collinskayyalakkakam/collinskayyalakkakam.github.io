@@ -1,0 +1,10 @@
+---
+import ContactLinks from './ContactLinks.astro';
+import { identity } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>{identity.name} · {identity.location}</p>
+    <nav class="footer-nav" aria-label="Professional links"><ContactLinks /></nav>
+  </div>
+</footer>

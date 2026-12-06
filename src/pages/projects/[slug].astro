@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Action from '../../components/Action.astro';
+import ThesisMetrics from '../../components/ThesisMetrics.astro';
+import { listProjects } from '../../utils/projects';
+import { sitePath } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const projects = await listProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { data } = project;
+const { Content, headings } = await render(project);
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+<SiteLayout title={data.title} description={data.summary} type="article" figures={Boolean(data.preview)} noindex={data.visibility === 'local-review'}>
+  <header class="case-head">
+    <div class:list={['wrap', data.featured && 'case-head-inner']}>
+      <div class="case-lead">
+        <a class="back" href={sitePath('/projects/')}>← All projects</a>
+        <p class="eyebrow">{data.context}</p>
+        <h1>{data.title}</h1>
+        <p class="meta">{data.maturity} · {data.domains.join(' · ')}</p>
+        <p class="case-summary">{data.summary}</p>
+        {data.visibility === 'local-review' && <p class="placeholder">Local review · Team attribution pending</p>}
+        {data.repository && <div class="actions">
+          <Action primary external href={data.repository}>View repository</Action>
+          {data.featured && <Action href="#experimental-evaluation">See results</Action>}
+        </div>}
+      </div>
+      {data.featured && <div class="case-stats"><ThesisMetrics /></div>}
+    </div>
+  </header>
+  <div class:list={['wrap', sections.length > 1 ? 'case-layout' : 'portfolio-section']}>
+    {sections.length > 1 && <nav class="toc" aria-label="Case study contents">
+      <h2>In this case study</h2>
+      <ul>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+        <li><a href="#technologies">Technologies</a></li>
+        {data.references.length > 0 && <li><a href="#references">References</a></li>}
+      </ul>
+    </nav>}
+    <article class="case-content">
+      <Content />
+      <h2 id="technologies">Technologies</h2>
+      <ul class="tag-list" aria-label="Technologies">
+        {data.technologies.map((technology) => <li>{technology}</li>)}
+      </ul>
+      {data.references.length > 0 && <>
+        <h2 id="references">References</h2>
+        <ul class="refs">{data.references.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
+      </>}
+    </article>
+  </div>
+</SiteLayout>

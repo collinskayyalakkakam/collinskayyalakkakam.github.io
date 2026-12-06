@@ -1,0 +1,9 @@
+---
+import { thesisResults } from '../data/thesis';
+const { scenes, recordsPerMode, hybrid } = thesisResults;
+---
+<dl class="kpis" aria-label="Selected thesis results">
+  <div><dt>{hybrid.successRate}</dt><dd>Hybrid success rate</dd></div>
+  <div><dt>{(recordsPerMode * 3).toLocaleString('en-US')}</dt><dd>Episode records</dd></div>
+  <div><dt>{scenes}</dt><dd>Simulated scenes</dd></div>
+</dl>

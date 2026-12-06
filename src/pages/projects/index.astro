@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import FeaturedThesis from '../../components/FeaturedThesis.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { categories, listProjects } from '../../utils/projects';
+
+const projects = await listProjects();
+const flagship = projects.find(({ data }) => data.featured);
+const groups = categories
+  .map((category) => ({
+    ...category,
+    projects: projects.filter(({ data }) => data.category === category.id),
+  }))
+  .filter((category) => category.projects.length > 0);
+---
+<SiteLayout title="Projects" description="Case studies in semantic object navigation, probabilistic state estimation, geometric computer vision and collaborative robotics." figures={Boolean(flagship?.data.preview)}>
+  <PageIntro title="Projects" description="Engineering work in autonomous navigation, state estimation, computer vision and robotics software." />
+  <div class="wrap pb-12">
+    <nav class="main-nav project-group category-nav" aria-label="Project categories">
+      {groups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+    </nav>
+    {groups.map(({ id, title, projects: items }) => <section id={id} class="project-group scroll-mt-6">
+      <h2>{title}</h2>
+      {id === 'research' && flagship ? <FeaturedThesis project={flagship} /> : null}
+      {items.some(({ data }) => !data.featured) && <div class="project-list">
+        {items.filter(({ data }) => !data.featured).map((project) => <ProjectCard project={project} />)}
+      </div>}
+    </section>)}
+  </div>
+</SiteLayout>

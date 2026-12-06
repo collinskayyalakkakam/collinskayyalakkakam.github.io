@@ -1,0 +1,11 @@
+---
+interface Props {
+  href: string;
+  primary?: boolean;
+  external?: boolean;
+}
+const { href, primary = false, external = false } = Astro.props;
+---
+<a class:list={['action', primary && 'primary']} href={href}>
+  <slot /> <span aria-hidden="true">{external ? '↗' : '→'}</span>
+</a>

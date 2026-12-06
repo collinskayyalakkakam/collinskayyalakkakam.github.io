@@ -1,0 +1,37 @@
+---
+visibility: "listed"
+title: "Landmark-Based EKF Localization for a Simulated TurtleBot3"
+summary: "A ROS and Gazebo project that combines odometry with LiDAR landmarks in a known map. The case study follows map processing, landmark association and trajectory evaluation."
+category: "robotics"
+context: "Academic robotics project · UAS Technikum Wien"
+maturity: "Completed"
+selected: true
+order: 3
+preview: "landmark"
+domains: ["State estimation", "Mobile robotics"]
+technologies: ["C++", "Python", "ROS 1", "Gazebo", "TurtleBot3", "Eigen", "OpenCV", "PCL"]
+repository: "https://github.com/collinskayyalakkakam/Landmark-EKF-Localization"
+references: [{"title": "Original map-processing figures and diagnostics", "url": "https://github.com/collinskayyalakkakam/Landmark-EKF-Localization#experimental-evaluation"}]
+---
+
+import Figure from '../../components/Figure.astro';
+
+A mobile robot’s wheel odometry accumulates error. In a known environment, repeatable landmarks give the estimator another measurement to compare with the robot’s predicted pose. This project develops a planar Extended Kalman Filter for a simulated TurtleBot3 using odometry and LiDAR observations of landmarks extracted from an occupancy map.
+
+<Figure id="landmark" eager />
+
+## From occupancy map to pose correction
+
+Collins’s project work connects map and LiDAR processing, probabilistic correction, ROS integration and Python diagnostics. The robot adapter incorporates base code credited to Lucas Muster in the original implementation. [Public README and acknowledgements](https://github.com/collinskayyalakkakam/Landmark-EKF-Localization)
+
+OpenCV smooths and thresholds the occupancy image and extracts edges, contours and Harris corners. Image coordinates are converted to map positions. During the simulation, corner candidates from planar LiDAR are aligned using ROS TF and compared with the map landmarks using thresholded PCL nearest-neighbor search. Odometry predicts planar position and heading and propagates a three-state covariance. Associated landmarks feed the filter’s range-bearing correction.
+
+Adaptive Monte Carlo Localization (AMCL) supplies the map-frame transformation used during scan alignment. The reported system behavior therefore reflects an integrated ROS localization configuration.
+
+## What the trajectories show
+
+The historical loop evaluation reported positional RMSE of 0.08196 m and MAE of 0.05249 m against Gazebo ground truth, with error increasing toward the end of the run. The public repository also shows a separate, shorter diagnostic trajectory, an error histogram and a time series. The shorter trace peaks at approximately 0.0162 m, with most nonzero errors around 0.009–0.016 m. The alternating increases and decreases are useful diagnostic behavior. Individual correction events were not verified against the trace. Keep the loop measures and the short diagnostic in separately captioned exhibits.
+
+## Limitations and next test
+
+The archived correction mixes map-frame scan coordinates with a robot-relative observation model, which makes the transformation and measurement convention a priority for follow-up. A controlled comparison with odometry-only and AMCL localization, using the same route and a consistent measurement frame, would help quantify what the custom filter contributes.

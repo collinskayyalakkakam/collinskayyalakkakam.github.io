@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title description">
+<title id="title">Landmark correction in a known map</title><desc id="description">Schematic map and observation geometry with the archived ROS TF dependencies.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Inter,DejaVu Sans,sans-serif">
+<text x="32" y="54" font-size="30" font-weight="600" font-style="normal" fill="#14283C">Landmark correction in a known map</text>
+<text x="32" y="82" font-size="16" font-weight="400" font-style="normal" fill="#46596C">Planar localization   /   Illustrative geometry and archived transform chain</text>
+<polyline points="32,111 567,111" fill="none" stroke="#086C68" stroke-width="3" stroke-linejoin="round"/>
+<text x="32" y="135" font-size="17" font-weight="600" font-style="normal" fill="#086C68">Occupancy map and local scan</text>
+<polyline points="609,111 967,111" fill="none" stroke="#2454A4" stroke-width="3" stroke-linejoin="round"/>
+<text x="609" y="135" font-size="17" font-weight="600" font-style="normal" fill="#2454A4">Transforms and estimator</text>
+<polyline points="63,426 63,182 172,182 172,153 493,153 493,281 551,281 551,426 63,426" fill="none" stroke="#566573" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="64,280 190,280 190,235 261,235" fill="none" stroke="#566573" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="190.0" cy="280.0" rx="7.0" ry="7.0" fill="#FFFFFF" stroke="#634489" stroke-width="2"/>
+<ellipse cx="493.0" cy="281.0" rx="7.0" ry="7.0" fill="#FFFFFF" stroke="#634489" stroke-width="2"/>
+<polyline points="115,391 174,372 231,359 299,330" fill="none" stroke="#2454A4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="299,330 289.15,329.85 292.29,337.21" fill="#2454A4"/>
+<polyline points="299,330 319,306" fill="none" stroke="#634489" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="319,306 310.17,310.35 316.31,315.47" fill="#634489"/>
+<ellipse cx="319.0" cy="306.0" rx="7.0" ry="7.0" fill="#634489" stroke="#634489" stroke-width="2"/>
+<polyline points="299,330 207,289" fill="none" stroke="#086C68" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="299,330 473,291" fill="none" stroke="#086C68" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="207.0" cy="289.0" rx="4.0" ry="4.0" fill="#086C68" stroke="#086C68" stroke-width="1"/>
+<ellipse cx="473.0" cy="291.0" rx="4.0" ry="4.0" fill="#086C68" stroke="#086C68" stroke-width="1"/>
+<polyline points="207,289 190,280" fill="none" stroke="#634489" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polyline points="473,291 493,281" fill="none" stroke="#634489" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="223" y="274" font-size="15" font-weight="400" font-style="normal" fill="#086C68">Scan corner</text>
+<text x="359" y="259" font-size="15" font-weight="400" font-style="normal" fill="#634489">Map landmark</text>
+<polyline points="444,269 491,277" fill="none" stroke="#634489" stroke-width="1" stroke-linejoin="round"/>
+<text x="117" y="407" font-size="15" font-weight="600" font-style="normal" fill="#2454A4">Odometry prediction</text>
+<text x="329" y="343" font-size="15" font-weight="600" font-style="normal" fill="#634489">Corrected pose</text>
+<text x="609" y="171" font-size="21" font-weight="600" font-style="normal" fill="#634489">map → odom</text>
+<text x="766" y="170" font-size="16" font-weight="400" font-style="normal" fill="#634489">AMCL</text>
+<text x="609" y="215" font-size="21" font-weight="600" font-style="normal" fill="#2454A4">odom → base_link</text>
+<text x="609" y="244" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Robot and sensor transforms align scan points.</text>
+<polyline points="610,265 966,265" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="609" y="303" font-size="16" font-weight="600" font-style="normal" fill="#086C68">Nearest-neighbor association with a gate</text>
+<text x="609" y="338" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Matched corners drive a range–bearing correction.</text>
+<text x="609" y="381" font-size="16" font-weight="600" font-style="normal" fill="#634489">EKF state: x, y, θ and a 3 × 3 covariance</text>
+<polyline points="32,450 966,450" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="32" y="482" font-size="15" font-weight="400" font-style="normal" fill="#46596C">The archived residual mixes map-frame scan coordinates with a robot-relative observation model.</text>
+</g></svg>

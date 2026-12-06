@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Education from '../components/Education.astro';
+import Action from '../components/Action.astro';
+import { cvTracks } from '../data/site';
+import { sitePath } from '../utils/paths';
+const hasDownloads = cvTracks.some(({ english, german }) => english || german);
+---
+<SiteLayout title="CV" description="Education and CV editions for robotics engineering, software engineering, and AI and machine learning engineering.">
+  <PageIntro title="CV" description="My work spans autonomous systems, software development, computer vision and applied AI." />
+  <div class="wrap portfolio-section">
+    <h2>Education</h2>
+    <div class="prose"><Education /></div>
+    <section class="prose mt-8">
+      <h2>CV editions</h2>
+      <p>{hasDownloads ? 'Choose the track and language relevant to your role.' : 'English and German editions are prepared. Downloads will appear here when the selected files are approved.'}</p>
+    </section>
+    <div class="cv-editions grid grid-cols-1 gap-4 lab-desktop:grid-cols-3">
+      {cvTracks.map(({ role, english, german }) => <section class="episode">
+        <h3>{role}</h3>
+        <ul>
+          {[['English', english], ['German', german]].map(([language, file]) => <li>
+            {file ? <a href={sitePath(file)}>{role} CV ({language}, PDF)</a> : <span>{language} · Pending approval</span>}
+          </li>)}
+        </ul>
+      </section>)}
+    </div>
+    <div class="actions"><Action primary href={sitePath('/contact/')}>Get in touch about my CV</Action></div>
+  </div>
+</SiteLayout>

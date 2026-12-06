@@ -1,0 +1,56 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import FigureViewer from '../components/FigureViewer.astro';
+import { identity } from '../data/site';
+import { sitePath } from '../utils/paths';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  figures?: boolean;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { title, description, bodyClass, figures = false, type = 'website', noindex = false } = Astro.props;
+const pageTitle = `${title} · ${identity.name}`;
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const socialImage = Astro.site && new URL(sitePath('/icons/social.png'), Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {!canonical && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/png" href={sitePath('/icons/favicon.png')} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={identity.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <>
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:alt" content="Collins Kayyalakkakam · Robotics Engineer · Autonomous Systems, Software and Applied AI" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:image" content={socialImage} />
+      <meta name="twitter:image:alt" content="Collins Kayyalakkakam · Robotics Engineer · Autonomous Systems, Software and Applied AI" />
+    </>}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1"><slot /></main>
+    <SiteFooter />
+    {figures && <FigureViewer />}
+  </body>
+</html>

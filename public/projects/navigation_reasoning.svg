@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="545" viewBox="0 0 1000 545" role="img" aria-labelledby="title description">
+<title id="title">Cue arbitration and navigation states</title><desc id="description">Semantic map and grounded visual cues enter an initialization decision. The controller selects tracking or exploration, while rule events drive replanning, confirmation and recovery.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Inter,DejaVu Sans,sans-serif">
+<text x="32" y="54" font-size="30" font-weight="600" font-style="normal" fill="#14283C">Cue arbitration and navigation states</text>
+<text x="32" y="82" font-size="16" font-weight="400" font-style="normal" fill="#46596C">Simplified state view   /   Selected transitions from the implemented controller</text>
+<polyline points="33,114 272,114" fill="none" stroke="#634489" stroke-width="3" stroke-linejoin="round"/>
+<text x="33" y="138" font-size="17" font-weight="600" font-style="normal" fill="#634489">Map candidate</text>
+<text x="33" y="169" font-size="16" font-weight="400" font-style="normal" fill="#14283C">Category, centroid and floor</text>
+<polyline points="33,228 272,228" fill="none" stroke="#086C68" stroke-width="3" stroke-linejoin="round"/>
+<text x="33" y="252" font-size="17" font-weight="600" font-style="normal" fill="#086C68">Visual candidate</text>
+<text x="33" y="281" font-size="15" font-weight="400" font-style="normal" fill="#14283C">RGB interpretation + box tracking</text>
+<text x="33" y="305" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Depth + pose → world target</text>
+<polyline points="278,156 302,156 302,206 329,206" fill="none" stroke="#634489" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="329,206 320.00,202.00 320.00,210.00" fill="#634489"/>
+<polyline points="285,303 302,303 302,232 329,232" fill="none" stroke="#086C68" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="329,232 320.00,228.00 320.00,236.00" fill="#086C68"/>
+<rect x="329" y="178" width="205" height="87" fill="none" stroke="#2454A4" stroke-width="2"/>
+<text x="342" y="208" font-size="20" font-weight="600" font-style="normal" fill="#2454A4">Initialization</text>
+<text x="342" y="238" font-size="16" font-weight="400" font-style="normal" fill="#14283C">VLM selects strategy</text>
+<ellipse cx="610.0" cy="141.0" rx="7.0" ry="7.0" fill="#634489" stroke="#634489" stroke-width="2"/>
+<text x="626" y="146" font-size="17" font-weight="600" font-style="normal" fill="#634489">Map tracking</text>
+<polyline points="534,221 566,221 566,141 600,141" fill="none" stroke="#2454A4" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="600,141 591.00,137.00 591.00,145.00" fill="#2454A4"/>
+<polyline points="771,141 791,141 791,221" fill="none" stroke="#8A5108" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<ellipse cx="610.0" cy="221.0" rx="7.0" ry="7.0" fill="#086C68" stroke="#086C68" stroke-width="2"/>
+<text x="626" y="226" font-size="17" font-weight="600" font-style="normal" fill="#086C68">Vision tracking</text>
+<polyline points="534,221 600,221" fill="none" stroke="#2454A4" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="600,221 591.00,217.00 591.00,225.00" fill="#2454A4"/>
+<polyline points="771,221 791,221" fill="none" stroke="#8A5108" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<ellipse cx="610.0" cy="301.0" rx="7.0" ry="7.0" fill="#2454A4" stroke="#2454A4" stroke-width="2"/>
+<text x="626" y="306" font-size="17" font-weight="600" font-style="normal" fill="#2454A4">Exploration</text>
+<polyline points="534,221 566,221 566,301 600,301" fill="none" stroke="#2454A4" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="600,301 591.00,297.00 591.00,305.00" fill="#2454A4"/>
+<polyline points="771,301 791,301 791,221" fill="none" stroke="#8A5108" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polyline points="791,221 816,221" fill="none" stroke="#8A5108" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="816,221 807.00,217.00 807.00,225.00" fill="#8A5108"/>
+<text x="801" y="182" font-size="15" font-weight="400" font-style="normal" fill="#46596C">Waypoint</text>
+<text x="801" y="203" font-size="15" font-weight="400" font-style="normal" fill="#46596C">reached</text>
+<ellipse cx="826.0" cy="221.0" rx="7.0" ry="7.0" fill="#8A5108" stroke="#8A5108" stroke-width="2"/>
+<text x="842" y="229" font-size="18" font-weight="600" font-style="normal" fill="#8A5108">Confirm</text>
+<text x="816" y="260" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Turn / tilt and</text>
+<text x="816" y="283" font-size="15" font-weight="400" font-style="normal" fill="#14283C">check target</text>
+<polyline points="826,295 826,329 918,329" fill="none" stroke="#8A5108" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="918,329 909.00,325.00 909.00,333.00" fill="#8A5108"/>
+<text x="835" y="317" font-size="14" font-weight="400" font-style="normal" fill="#8A5108">Confirmed</text>
+<text x="918" y="360" font-size="17" font-weight="600" font-style="normal" fill="#8A5108">STOP</text>
+<polyline points="566,311 566,355 431,355 431,265" fill="none" stroke="#566573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="431,265 427.00,274.00 435.00,274.00" fill="#566573"/>
+<text x="577" y="357" font-size="15" font-weight="400" font-style="normal" fill="#46596C">Target lost → replan</text>
+<polyline points="817,294 803,315 778,315 778,405 371,405 371,265" fill="none" stroke="#A22D38" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="371,265 367.00,274.00 375.00,274.00" fill="#A22D38"/>
+<text x="582" y="391" font-size="15" font-weight="400" font-style="normal" fill="#A22D38">Unconfirmed → replan</text>
+<polyline points="33,365 251,365" fill="none" stroke="#A22D38" stroke-width="3" stroke-linejoin="round"/>
+<text x="33" y="389" font-size="17" font-weight="600" font-style="normal" fill="#A22D38">Stall handling</text>
+<text x="33" y="418" font-size="16" font-weight="400" font-style="normal" fill="#14283C">Stuck → recovery</text>
+<text x="33" y="443" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Escape → replan; timeout → stop</text>
+<polyline points="32,469 966,469" fill="none" stroke="#C4CDD6" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="34,503 80,503" fill="none" stroke="#2454A4" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="80,503 71.00,499.00 71.00,507.00" fill="#2454A4"/>
+<text x="88" y="505" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Strategy / cue transfer</text>
+<polyline points="333,503 380,503" fill="none" stroke="#566573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="380,503 371.00,499.00 371.00,507.00" fill="#566573"/>
+<text x="391" y="505" font-size="15" font-weight="400" font-style="normal" fill="#14283C">Controller-triggered event</text>
+<text x="690" y="505" font-size="15" font-weight="400" font-style="normal" fill="#46596C">Habitat scores benchmark success.</text>
+</g></svg>
